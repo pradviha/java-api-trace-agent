@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TraceCraft — 100% Offline Java API Execution Tracing Agent</title>
 <meta name="description" content="Production-grade Java 17+ & Spring Boot 3 API execution tracing agent. 100% offline, zero code changes, Byte Buddy instrumentation, JDBC & HTTP tracing, PII masking, and deterministic root-cause analysis.">
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <style>
   :root {
     --bg: #070b14;
@@ -451,7 +452,7 @@
             <li>Email support</li>
           </ul>
         </div>
-        <a class="btn btn-secondary" style="justify-content:center;" href="#contact">Start with Starter</a>
+        <button type="button" class="btn btn-secondary" style="justify-content:center;width:100%;" onclick="openCheckout('pri_01m9636kn2cv28chmb22yhyqk7')">Start with Starter</button>
       </div>
 
       <div class="price-card featured">
@@ -468,7 +469,7 @@
             <li>Priority support &amp; onboarding</li>
           </ul>
         </div>
-        <a class="btn btn-primary" style="justify-content:center;" href="#contact">Buy Team Pro License</a>
+        <button type="button" class="btn btn-primary" style="justify-content:center;width:100%;" onclick="openCheckout('pri_01m963ez9hh7ze373dsmd7h93g')">Buy Team Pro License</button>
       </div>
 
       <div class="price-card">
@@ -484,7 +485,7 @@
             <li>Dedicated SLA &amp; invoice / PO billing</li>
           </ul>
         </div>
-        <a class="btn btn-secondary" style="justify-content:center;" href="#contact">Contact Sales</a>
+        <a class="btn btn-secondary" style="justify-content:center;" href="mailto:salesapitraceagent@gmail.com?subject=TraceCraft%20Enterprise%20Air-Gapped%20License">Contact Sales</a>
       </div>
     </div>
   </div>
@@ -607,6 +608,35 @@ function copyCmd() {
 }
 
 showTab('success', document.querySelector('.tab.active'));
+
+// Paddle Billing v2 Overlay Checkout
+if (window.Paddle) {
+  Paddle.Initialize({
+    token: 'live_14016dc313d8ff808c86fcc8816',
+    checkout: {
+      settings: {
+        displayMode: 'overlay',
+        theme: 'dark',
+        locale: 'en'
+      }
+    },
+    eventCallback: function(data) {
+      if (data && data.name === 'checkout.completed') {
+        alert('Thank you for purchasing TraceCraft! Your signed offline license (.lic) and download package will be emailed to you shortly. Questions? Contact salesapitraceagent@gmail.com');
+      }
+    }
+  });
+}
+
+function openCheckout(priceId) {
+  if (!window.Paddle) {
+    window.location.href = 'mailto:salesapitraceagent@gmail.com?subject=TraceCraft%20License%20Order';
+    return;
+  }
+  Paddle.Checkout.open({
+    items: [{ priceId: priceId, quantity: 1 }]
+  });
+}
 </script>
 </body>
 </html>
